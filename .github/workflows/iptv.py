@@ -11,7 +11,7 @@ def get_dynamic_keywords():
     """
     动态生成需要过滤的关键词（今天的日期、明天的日期以及固定关键词）
     """
-    fixed_keywords = ["免费提供"]
+    fixed_keywords = ["免费提供","63.141.230.178","auth=test20"]
     return fixed_keywords
 
 def contains_date(text):
@@ -172,8 +172,14 @@ def generate_sorted_m3u(valid_urls, cctv_channels, province_channels, filename):
         if contains_date(channel) or contains_date(url):
             continue  # 过滤掉包含日期格式的频道
         
-        if "auth=test20" in url:
-            continue  # 过滤掉包含 auth=test 的 URL
+        match_keyword = False
+        for keyword in keywords:
+            if keyword in channel or keyword in url:
+                match_keyword = True
+                break  # 如果包含过滤关键词，则跳过
+        if match_keyword:
+            continue  # 过滤掉包含关键词的频道
+
         # 正规化 CCTV 频道名
         normalized_channel = normalize_cctv_name(channel)
         channel = channel.strip()
@@ -292,18 +298,19 @@ async def main(file_urls, cctv_channel_file, province_channel_files):
 if __name__ == "__main__":
     # IPTV 文件 URL（您可以添加自己的文件 URL 列表）
     file_urls = [
-        "https://tzdr.com/iptv.txt",
-        "https://raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
-        "https://m3u.ibert.me/ycl_iptv.m3u",
-        "https://live.zbds.top/tv/iptv4.m3u",
-        "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
-        "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
-        "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-        "https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u",
-        "https://raw.githubusercontent.com/zwc456baby/iptv_alive/refs/heads/master/live.m3u",
-        "https://raw.githubusercontent.com/lalifeier/IPTV/main/m3u/IPTV.m3u",
-        "https://raw.githubusercontent.com/skddyj/iptv/refs/heads/main/IPTV.m3u",
-        "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live.m3u",
+        # "https://tzdr.com/iptv.txt",
+        # "https://raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+        # "https://m3u.ibert.me/ycl_iptv.m3u",
+        # "https://live.zbds.top/tv/iptv4.m3u",
+        # "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+        # "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/IPTV.m3u",
+        # "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+        # "https://raw.githubusercontent.com/BurningC4/Chinese-IPTV/master/TV-IPV4.m3u",
+        # "https://raw.githubusercontent.com/zwc456baby/iptv_alive/refs/heads/master/live.m3u",
+        # "https://raw.githubusercontent.com/lalifeier/IPTV/main/m3u/IPTV.m3u",
+        # "https://raw.githubusercontent.com/skddyj/iptv/refs/heads/main/IPTV.m3u",
+        # "https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/live.m3u",
+        "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/refs/heads/main/best_sorted.m3u8"
     ]
 
     # CCTV 频道文件（例如 IPTV/CCTV.txt）

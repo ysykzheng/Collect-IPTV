@@ -11,7 +11,7 @@ def get_dynamic_keywords():
     """
     动态生成需要过滤的关键词（今天的日期、明天的日期以及固定关键词）
     """
-    fixed_keywords = ["免费提供"]
+    fixed_keywords = ["免费提供","63.141.230.178","auth=test20"]
     return fixed_keywords
 
 def contains_date(text):
@@ -175,8 +175,14 @@ def generate_sorted_m3u(valid_urls, cctv_channels, province_channels, filename):
         if contains_date(channel) or contains_date(url):
             continue  # 过滤掉包含日期格式的频道
 
-        if "auth=test20" in url:
-            continue  # 过滤掉包含 auth=test 的 URL
+        match_keyword = False
+        for keyword in keywords:
+            if keyword in channel or keyword in url:
+                match_keyword = True
+                break  # 如果包含过滤关键词，则跳过
+        if match_keyword:
+            continue  # 过滤掉包含关键词的频道
+
         # 正规化 CCTV 频道名
         normalized_channel = normalize_cctv_name(channel)
         channel = channel.strip()
