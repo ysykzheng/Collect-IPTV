@@ -172,6 +172,8 @@ def generate_sorted_m3u(valid_urls, cctv_channels, province_channels, filename):
         if contains_date(channel) or contains_date(url):
             continue  # 过滤掉包含日期格式的频道
         
+        if "auth=test20" in url:
+            continue  # 过滤掉包含 auth=test 的 URL
         # 正规化 CCTV 频道名
         normalized_channel = normalize_cctv_name(channel)
         channel = channel.strip()
