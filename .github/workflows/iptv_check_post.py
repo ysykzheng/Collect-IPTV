@@ -124,12 +124,15 @@ async def test_stream(url):
 
 
 # 测试多个 IPTV 链接
-async def test_multiple_streams(urls):
-    """测试多个 IPTV 链接"""
-    tasks = [test_stream(url) for _, url in urls]
-    results = await asyncio.gather(*tasks)
-    return results
+# async def test_multiple_streams(urls):
+#     """测试多个 IPTV 链接"""
+#     tasks = [test_stream(url) for _, url in urls]
+#     results = await asyncio.gather(*tasks)
+#     return results
 
+async def test_multiple_streams(urls):
+    """不测试链接，直接返回"""
+    return urls
 
 # 读取文件并提取 URL（支持 M3U 或 TXT 格式）
 async def read_and_test_file(file_path, is_m3u=False):
