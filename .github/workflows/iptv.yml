@@ -38,8 +38,9 @@ jobs:
 
     - name: Run IPTV Checker
       run: |
-        # 确保输入文件 best_sorted.m3u 存在于你的仓库根目录
-        iptv-checker -o iptv-output -p 10 -k best_sorted.m3u
+        # 确保输入文件 best_sorted.m3u 存在于你的仓库根目录。【停用检查，很多国内IP会检查失败】
+        # iptv-checker -o iptv-output -p 10 -k best_sorted.m3u
+        
     - name: Run iptv check post script
       run: python .github/workflows/iptv_check_post.py
     - name: GetTime
@@ -56,6 +57,7 @@ jobs:
       env:
         REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
       run: |
+        cp -fv best_sorted.m3u8 iptv-output/online.m3u
         git config --global user.name "GitHub Actions"
         git config --global user.email "actions@github.com"
         git remote set-url origin $REPO_URL
