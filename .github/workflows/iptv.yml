@@ -42,8 +42,8 @@ jobs:
         # iptv-checker -o iptv-output -p 10 -k best_sorted.m3u
         cp -fv best_sorted.m3u iptv-output/online.m3u
         
-    - name: Run iptv check post script
-      run: python .github/workflows/iptv_check_post.py
+    # - name: Run iptv check post script
+    #   run: python .github/workflows/iptv_check_post.py
     - name: GetTime
       run: echo "GET_TIME=$(date +'%Y-%m-%d %H:%M:%S CST')" >> $GITHUB_ENV
 
